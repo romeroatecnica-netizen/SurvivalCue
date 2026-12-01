@@ -95,6 +95,30 @@
         ]
       }
     </script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      (function () {
+        var adGranted = false;
+        try {
+          var saved = window.localStorage.getItem('survivalcue_consent_v1');
+          if (saved) {
+            var parsed = JSON.parse(saved);
+            adGranted = Boolean(parsed && parsed.advertising);
+          }
+        } catch (e) {}
+        var state = adGranted ? 'granted' : 'denied';
+        gtag('consent', 'default', {
+          ad_storage: state,
+          ad_user_data: state,
+          ad_personalization: state,
+          analytics_storage: state,
+          wait_for_update: 500
+        });
+      })();
+    </script>
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4319665628083464"
@@ -103,6 +127,22 @@
   </head>
   <body class="bg-[#F8FAFC] text-slate-900 antialiased">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:860px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;line-height:1.6;">
+        <h1>SurvivalCue — Emergency, Blackout, Natural Disaster &amp; Survival Simulator</h1>
+        <p>
+          Interactive visual preparedness trainer by Bastelar (bastelar.com) covering 72-hour power outages, earthquakes, wildfires, roadside emergencies, and outdoor survival.
+        </p>
+        <nav>
+          <a href="/?lang=es">Español</a> ·
+          <a href="/?page=about">About Us</a> ·
+          <a href="/?page=privacy">Privacy Policy</a> ·
+          <a href="/?page=cookies">Cookie Policy</a> ·
+          <a href="/?page=legal">Legal Notice</a> ·
+          <a href="/?page=contact">Contact (contacto@bastelar.com)</a>
+        </nav>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

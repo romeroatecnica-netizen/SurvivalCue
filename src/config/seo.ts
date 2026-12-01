@@ -33,11 +33,47 @@ export const SUPPORTED_LANGUAGES: LanguageMeta[] = [
   {code: 'ja', name: 'Japanese', nativeName: '日本語', dir: 'ltr', hreflang: 'ja'},
 ];
 
-export function getCanonicalUrl(lang: LangCode): string {
-  if (lang === 'en') {
-    return `${CANONICAL_ORIGIN}/`;
+export type TrustPageId = 'about' | 'privacy' | 'cookies' | 'legal' | 'contact';
+
+export const TRUST_PAGE_IDS: TrustPageId[] = [
+  'about',
+  'privacy',
+  'cookies',
+  'legal',
+  'contact',
+];
+
+export function getCanonicalUrl(lang: LangCode, page?: TrustPageId | null): string {
+  const url = new URL(CANONICAL_ORIGIN + '/');
+  if (page) {
+    url.searchParams.set('page', page);
   }
-  return `${CANONICAL_ORIGIN}/?lang=${lang}`;
+  if (lang !== 'en') {
+    url.searchParams.set('lang', lang);
+  }
+  return url.toString();
+}
+
+export function getRelativePageHref(lang: LangCode, page?: TrustPageId | null): string {
+  const params = new URLSearchParams();
+  if (page) {
+    params.set('page', page);
+  }
+  if (lang !== 'en') {
+    params.set('lang', lang);
+  }
+  const qs = params.toString();
+  return qs ? `/?${qs}` : '/';
+}
+
+export function detectInitialTrustPage(): TrustPageId | null {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  const raw = params.get('page')?.toLowerCase() as TrustPageId | undefined;
+  if (raw && TRUST_PAGE_IDS.includes(raw)) {
+    return raw;
+  }
+  return null;
 }
 
 export function detectInitialLanguage(): LangCode {

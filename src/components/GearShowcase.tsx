@@ -140,10 +140,10 @@ export const GearShowcase: React.FC<GearShowcaseProps> = ({ui}) => {
                   href={affiliateHref}
                   target="_blank"
                   rel="sponsored nofollow noopener"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <span>{ui.gear.ctaLabel}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
                 </a>
               </div>
             </article>

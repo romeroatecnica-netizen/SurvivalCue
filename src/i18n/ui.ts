@@ -704,11 +704,19 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       lead: 'Lors d’une panne électrique prolongée ou d’une catastrophe naturelle, le stress réduit la mémoire immédiate. Associer chaque décision à un repère visuel précis consolide les bons gestes.',
       faqTitle: 'Questions Fréquentes',
     },
+    gear: {
+      ...EN_UI.gear,
+      sectionTitle: 'Équipement essentiel et repères 72h (Amazon.es)',
+      sectionSubtitle: 'Sélection pratique du quotidien et de préparation domestique sur Amazon España.',
+      priceDisclaimer: 'Prix indicatif · Vérifier sur Amazon.es',
+      ctaLabel: 'Voir sur Amazon.es',
+    },
     footer: {
       ...EN_UI.footer,
       disclaimerTitle: 'Avertissement Éducatif',
       disclaimerBody:
         'SurvivalCue est un simulateur pédagogique. En cas d’urgence réelle, appelez le 112 ou les secours locaux et suivez les consignes officielles.',
+      canonicalNotice: 'Édition Canonique · Simulateur Statique 100 % Local',
     },
   }),
   de: makeLocalizedUi({
@@ -781,11 +789,19 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       lead: 'Bei einem großflächigen Blackout oder Erdbeben schränkt akuter Stress das Arbeitsgedächtnis ein. Reaktive Querschnitte und topografische Karten verankern sichere Handlungsabläufe.',
       faqTitle: 'Häufige Fragen',
     },
+    gear: {
+      ...EN_UI.gear,
+      sectionTitle: 'Empfohlene Notfall- und Alltagsgrundausstattung (Amazon.es)',
+      sectionSubtitle: 'Praktische Vorsorge- und Alltagsartikel über Amazon Spanien.',
+      priceDisclaimer: 'Richtpreis · Aktuellen Preis auf Amazon.es prüfen',
+      ctaLabel: 'Auf Amazon.es ansehen',
+    },
     footer: {
       ...EN_UI.footer,
       disclaimerTitle: 'Sicherheitshinweis',
       disclaimerBody:
         'SurvivalCue ist ein Bildungs- und Trainingssimulator. Wählen Sie im realen Notfall sofort 112 oder den örtlichen Notruf.',
+      canonicalNotice: 'Kanonische Ausgabe · 100 % Lokaler Simulator',
     },
   }),
   pt: makeLocalizedUi({
@@ -852,11 +868,19 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       importJson: 'Importar JSON',
     },
     ranks: ['Iniciante', 'Preventivo', 'Operacional', 'Coordenador', 'Comandante'],
+    gear: {
+      ...EN_UI.gear,
+      sectionTitle: 'Equipamento Essencial e Referências 72h (Amazon.es)',
+      sectionSubtitle: 'Artigos práticos de uso diário e preparação disponíveis na Amazon Espanha.',
+      priceDisclaimer: 'Preço indicativo · Conferir valor atual na Amazon.es',
+      ctaLabel: 'Ver na Amazon.es',
+    },
     footer: {
       ...EN_UI.footer,
       disclaimerTitle: 'Aviso Educativo',
       disclaimerBody:
         'SurvivalCue é uma ferramenta educativa. Em emergências reais, ligue para os serviços de emergência (112, 190/193 ou 911) e siga a Defesa Civil.',
+      canonicalNotice: 'Edição Canônica · Simulador Estático 100% Local',
     },
   }),
   ru: makeLocalizedUi({
@@ -921,6 +945,20 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       importJson: 'Импорт JSON',
     },
     ranks: ['Новичок', 'Подготовленный', 'Оперативник', 'Координатор', 'Мастер устойчивости'],
+    gear: {
+      ...EN_UI.gear,
+      sectionTitle: 'Полезное снаряжение и резерв 72ч (Amazon.es)',
+      sectionSubtitle: 'Повседневные и аварийные товары повышенного спроса на Amazon España.',
+      priceDisclaimer: 'Ориентировочная цена · Уточните на Amazon.es',
+      ctaLabel: 'Открыть на Amazon.es',
+    },
+    footer: {
+      ...EN_UI.footer,
+      disclaimerTitle: 'Образовательное предупреждение',
+      disclaimerBody:
+        'SurvivalCue — учебный симулятор. При реальной чрезвычайной ситуации немедленно звоните в экстренные службы (112 / 911).',
+      canonicalNotice: 'Локальный автономный симулятор',
+    },
   }),
   hi: makeLocalizedUi({
     heroTitle: 'इंटरैक्टिव आपातकाल, ब्लैकआउट, आपदा और उत्तरजीविता सिम्युलेटर',
@@ -976,6 +1014,20 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       importJson: 'JSON आयात',
     },
     ranks: ['नौसिखिया', 'सतर्क', 'फील्ड ऑपरेटिव', 'समन्वयक', 'कमांडर'],
+    gear: {
+      ...EN_UI.gear,
+      sectionTitle: 'आवश्यक 72h तैयारी और उपयोगी उपकरण (Amazon.es)',
+      sectionSubtitle: 'Amazon España पर उपलब्ध दैनिक और आपातकालीन उपयोग की वस्तुएँ।',
+      priceDisclaimer: 'अनुमानित मूल्य · Amazon.es पर देखें',
+      ctaLabel: 'Amazon.es पर देखें',
+    },
+    footer: {
+      ...EN_UI.footer,
+      disclaimerTitle: 'शैक्षिक सुरक्षा अस्वीकरण',
+      disclaimerBody:
+        'SurvivalCue एक शैक्षिक सिम्युलेटर है। वास्तविक आपातकाल में तुरंत 112 या स्थानीय आपातकालीन नंबर पर कॉल करें।',
+      canonicalNotice: '100% स्थानीय ब्राउज़र सिम्युलेटर',
+    },
   }),
   ar: makeLocalizedUi({
     heroTitle: 'محاكي الطوارئ وانقطاع الكهرباء والكوارث الطبيعية والبقاء التفاعلي',
@@ -1040,11 +1092,19 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       importJson: 'استيراد JSON',
     },
     ranks: ['مبتدئ', 'وقائي', 'ميداني', 'منسق عمليات', 'قائد المرونة'],
+    gear: {
+      ...EN_UI.gear,
+      sectionTitle: 'مستلزمات الجاهزية الأساسية لمدة 72 ساعة (Amazon.es)',
+      sectionSubtitle: 'أدوات عملية يومية ولحالات الطوارئ متوفرة عبر أمازون إسبانيا.',
+      priceDisclaimer: 'سعر تقريبي · تحقق من السعر الحالي على Amazon.es',
+      ctaLabel: 'عرض على Amazon.es',
+    },
     footer: {
       ...EN_UI.footer,
       disclaimerTitle: 'تنويه تعليمي للسلامة',
       disclaimerBody:
         'SurvivalCue أداة محاكاة تعليمية. في حالات الطوارئ الحقيقية اتصل فوراً بخدمات الطوارئ المحلية واتبع تعليمات الدفاع المدني.',
+      canonicalNotice: 'محاكي ثابت يعمل محلياً بالكامل',
     },
   }),
   zh: makeLocalizedUi({
@@ -1110,6 +1170,20 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       importJson: '导入 JSON',
     },
     ranks: ['新手', '预防员', '外勤干员', '现场协调员', '韧性指挥官'],
+    gear: {
+      ...EN_UI.gear,
+      sectionTitle: '72小时应急与实用装备参考 (Amazon.es)',
+      sectionSubtitle: '适用于家庭停电、出行与日常备灾的高实用度装备。',
+      priceDisclaimer: '参考价格 · 请以 Amazon.es 实时价格为准',
+      ctaLabel: '在 Amazon.es 查看',
+    },
+    footer: {
+      ...EN_UI.footer,
+      disclaimerTitle: '教育与安全免责声明',
+      disclaimerBody:
+        'SurvivalCue 为教育演练工具。遇到真实紧急情况时，请立即拨打当地急救电话并遵循官方应急指引。',
+      canonicalNotice: '100% 本地静态模拟器',
+    },
   }),
   ja: makeLocalizedUi({
     heroTitle: 'インタラクティブ防災・停電・自然災害・サバイバルシミュレーター',
@@ -1174,6 +1248,20 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       importJson: 'JSON インポート',
     },
     ranks: ['ビギナー', '防災見習い', 'フィールド要員', '現場調整官', 'レジリエンス隊長'],
+    gear: {
+      ...EN_UI.gear,
+      sectionTitle: '72時間防災・実用ギア参考リスト (Amazon.es)',
+      sectionSubtitle: '停電対策や日常・車載に役立つ実用アイテム。',
+      priceDisclaimer: '参考価格 · Amazon.esで最新価格を確認',
+      ctaLabel: 'Amazon.esで見る',
+    },
+    footer: {
+      ...EN_UI.footer,
+      disclaimerTitle: '教育目的および安全に関する免責事項',
+      disclaimerBody:
+        'SurvivalCue は教育用防災シミュレーターです。実際の緊急時は直ちに 112・119・110・911 等へ通報してください。',
+      canonicalNotice: '100% クライアント側静的シミュレーター',
+    },
   }),
 };
 

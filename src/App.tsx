@@ -2,7 +2,6 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {
   ArrowRight,
   CheckCircle2,
-  ChevronDown,
   Flame,
   Globe,
   Shield,
@@ -10,17 +9,25 @@ import {
 import {AcademyView} from './components/AcademyView';
 import {ChallengeArenaView} from './components/ChallengeArenaView';
 import {ClinicView} from './components/ClinicView';
+import {ConsentBanner} from './components/ConsentBanner';
 import {GearShowcase} from './components/GearShowcase';
 import {MissionRunner} from './components/MissionRunner';
 import {ProfileDashboard} from './components/ProfileDashboard';
+import {TrustPageView} from './components/TrustPageView';
 import {VisualDrillView} from './components/VisualDrillView';
 import {
   CANONICAL_ORIGIN,
   detectInitialLanguage,
+  detectInitialTrustPage,
   getCanonicalUrl,
+  getRelativePageHref,
   SUPPORTED_LANGUAGES,
+  TRUST_PAGE_IDS,
   type LangCode,
+  type TrustPageId,
 } from './config/seo';
+import {EDITORIAL_GUIDES} from './data/editorialGuide';
+import {TRUST_TRANSLATIONS} from './data/trustPages';
 import {
   ALL_CHALLENGES,
   ALL_LESSONS,
@@ -58,15 +65,20 @@ export function App() {
     detectIncomingChallenge()
   );
   const [lang, setLang] = useState<LangCode>(() => detectInitialLanguage());
+  const [trustPage, setTrustPage] = useState<TrustPageId | null>(() =>
+    detectInitialTrustPage()
+  );
+  const [cookiePrefsOpen, setCookiePrefsOpen] = useState(false);
   const [mode, setMode] = useState<AppMode>(() =>
     detectIncomingChallenge() ? 'challenge' : 'missions'
   );
   const [categoryFilter, setCategoryFilter] = useState<CategoryId | 'all'>('all');
   const [activeMissionId, setActiveMissionId] = useState<string | null>(null);
   const [store, setStore] = useState<ProgressStore>(() => loadProgressStore());
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   const ui = UI_TRANSLATIONS[lang] ?? UI_TRANSLATIONS.en;
+  const trust = TRUST_TRANSLATIONS[lang] ?? TRUST_TRANSLATIONS.en;
+  const editorialGuide = EDITORIAL_GUIDES[lang] ?? EDITORIAL_GUIDES.en;
   const langMeta =
     SUPPORTED_LANGUAGES.find((l) => l.code === lang) ?? SUPPORTED_LANGUAGES[0];
 
@@ -91,15 +103,29 @@ export function App() {
     saveProgressStore(store);
   }, [store]);
 
+  useEffect(() => {
+    const onPopState = () => {
+      setTrustPage(detectInitialTrustPage());
+      setLang(detectInitialLanguage());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   // Synchronize HTML lang, RTL dir, title, description, canonical & og:url strictly using CANONICAL_ORIGIN
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = langMeta.dir;
 
-    const pageTitle = `${ui.brandName} — ${ui.heroTitle}`;
+    const activeTrustMeta = trustPage ? trust.pages[trustPage] : null;
+    const pageTitle = activeTrustMeta
+      ? `${activeTrustMeta.title} — ${ui.brandName}`
+      : `${ui.brandName} — ${ui.heroTitle}`;
+    const pageDescription = activeTrustMeta ? activeTrustMeta.subtitle : ui.heroSubtitle;
+
     document.title = pageTitle;
 
-    const canonicalHref = getCanonicalUrl(lang);
+    const canonicalHref = getCanonicalUrl(lang, trustPage);
     const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonicalEl) {
       canonicalEl.setAttribute('href', canonicalHref);
@@ -110,7 +136,7 @@ export function App() {
     }
     const descEl = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (descEl) {
-      descEl.setAttribute('content', ui.heroSubtitle);
+      descEl.setAttribute('content', pageDescription);
     }
     const ogTitleEl = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
     if (ogTitleEl) {
@@ -120,7 +146,7 @@ export function App() {
       'meta[property="og:description"]'
     );
     if (ogDescEl) {
-      ogDescEl.setAttribute('content', ui.heroSubtitle);
+      ogDescEl.setAttribute('content', pageDescription);
     }
 
     try {
@@ -131,11 +157,16 @@ export function App() {
       } else {
         url.searchParams.set('lang', lang);
       }
+      if (trustPage) {
+        url.searchParams.set('page', trustPage);
+      } else {
+        url.searchParams.delete('page');
+      }
       window.history.replaceState({}, '', url.pathname + url.search + url.hash);
     } catch {
       // Ignore history/storage edge restrictions
     }
-  }, [lang, langMeta.dir, ui]);
+  }, [lang, langMeta.dir, trustPage, trust, ui]);
 
   const updateActiveProfile = (updater: (profile: UserProfile) => UserProfile) => {
     setStore((prev) => ({
@@ -229,7 +260,22 @@ export function App() {
     return true;
   };
 
+  const navigateToTrustPage = (nextPage: TrustPageId | null) => {
+    setTrustPage(nextPage);
+    if (nextPage === null) {
+      setActiveMissionId(null);
+    }
+    try {
+      const nextUrl = getRelativePageHref(lang, nextPage);
+      window.history.pushState({}, '', nextUrl);
+    } catch {
+      // Ignore history pushState restrictions
+    }
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+
   const launchMission = (missionId: string) => {
+    setTrustPage(null);
     setMode('missions');
     setActiveMissionId(missionId);
     window.scrollTo({top: 0, behavior: 'smooth'});
@@ -261,11 +307,17 @@ export function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
           {/* Zone 1: Brand Wordmark */}
           <a
-            href={getCanonicalUrl(lang)}
+            href={getRelativePageHref(lang, null)}
             onClick={(e) => {
               e.preventDefault();
+              setTrustPage(null);
               setMode('missions');
               setActiveMissionId(null);
+              try {
+                window.history.pushState({}, '', getRelativePageHref(lang, null));
+              } catch {
+                // Ignore history edge errors
+              }
             }}
             className="text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
           >
@@ -278,12 +330,13 @@ export function App() {
             className="hidden md:flex items-center gap-6 text-sm font-medium"
           >
             {navItems.map((item) => {
-              const active = mode === item.id;
+              const active = !trustPage && mode === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => {
+                    setTrustPage(null);
                     setMode(item.id);
                     if (item.id !== 'missions') setActiveMissionId(null);
                   }}
@@ -325,12 +378,13 @@ export function App() {
         {/* Mobile Nav Row */}
         <div className="md:hidden border-t border-slate-100 px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
           {navItems.map((item) => {
-            const active = mode === item.id;
+            const active = !trustPage && mode === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => {
+                  setTrustPage(null);
                   setMode(item.id);
                   if (item.id !== 'missions') setActiveMissionId(null);
                 }}
@@ -348,9 +402,20 @@ export function App() {
       </header>
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
-        {/* Hero & Active Profile Telemetry Strip (Hidden when inside active mission to maximize stage focus) */}
-        {!activeMission && (
-          <section className="space-y-5">
+        {trustPage ? (
+          <TrustPageView
+            page={trustPage}
+            lang={lang}
+            trust={trust}
+            onBackToSimulator={() => navigateToTrustPage(null)}
+            onSelectPage={(next) => navigateToTrustPage(next)}
+            onOpenCookieSettings={() => setCookiePrefsOpen(true)}
+          />
+        ) : (
+          <>
+            {/* Hero & Active Profile Telemetry Strip (Hidden when inside active mission to maximize stage focus) */}
+            {!activeMission && (
+              <section className="space-y-5">
             <div className="max-w-4xl">
               <h1
                 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900"
@@ -599,78 +664,158 @@ export function App() {
           )}
         </section>
 
-        {/* High-Conversion Amazon.es Recommended Equipment Showcase */}
-        <GearShowcase ui={ui} />
-
-        {/* Editorial SEO Knowledge Pillars & FAQ */}
-        <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
-          <div className="max-w-3xl">
+        {/* Structured Editorial Guide (450+ words, H2/H3, Step-by-Step, Practical Examples & Visible FAQs in initial DOM) */}
+        <section
+          aria-label={editorialGuide.mainTitle}
+          className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-8"
+        >
+          <div className="max-w-4xl space-y-3">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              {ui.editorial.title}
+              {editorialGuide.mainTitle}
             </h2>
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              {ui.editorial.lead}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2 border-t border-slate-100">
-            {ui.editorial.pillars.map((pillar, idx) => (
-              <article key={idx} className="space-y-1.5">
-                <h3 className="text-sm font-bold text-slate-900">{pillar.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{pillar.body}</p>
-              </article>
+            {editorialGuide.introParagraphs.map((paragraph, idx) => (
+              <p key={idx} className="text-sm text-slate-600 leading-relaxed">
+                {paragraph}
+              </p>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-slate-100 space-y-3">
-            <h3 className="text-base font-bold text-slate-900">{ui.editorial.faqTitle}</h3>
-            <div className="divide-y divide-slate-200 border border-slate-200 rounded-lg">
-              {ui.editorial.faqs.map((faq, idx) => {
-                const open = openFaqIdx === idx;
-                return (
-                  <div key={idx} className="p-4">
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqIdx(open ? null : idx)}
-                      className="w-full flex items-center justify-between gap-4 text-left text-sm font-semibold text-slate-900 cursor-pointer"
-                    >
-                      <span>{faq.q}</span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-slate-500 transition-transform shrink-0 ${
-                          open ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-                    {open && (
-                      <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                        {faq.a}
-                      </p>
-                    )}
+          <div className="pt-5 border-t border-slate-100 space-y-4">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900">
+              {editorialGuide.howToTitle}
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {editorialGuide.howToSteps.map((step) => (
+                <article
+                  key={step.step}
+                  className="border border-slate-200 rounded-lg p-4 bg-slate-50/50 space-y-1.5"
+                >
+                  <div className="text-xs font-mono font-bold tabular-nums text-emerald-700">
+                    {step.step}. {step.title}
                   </div>
-                );
-              })}
+                  <p className="text-xs text-slate-600 leading-relaxed">{step.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-5 border-t border-slate-100 space-y-4">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900">
+              {editorialGuide.examplesTitle}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {editorialGuide.examples.map((example, idx) => (
+                <article
+                  key={idx}
+                  className="border border-slate-200 rounded-lg p-4 space-y-2"
+                >
+                  <h4 className="text-sm font-bold text-slate-900">{example.title}</h4>
+                  <p className="text-xs text-slate-500 leading-relaxed">{example.context}</p>
+                  <p className="text-xs text-slate-700 leading-relaxed">{example.takeaway}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-5 border-t border-slate-100 space-y-4">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900">
+              {editorialGuide.pillarsTitle}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {editorialGuide.pillars.map((pillar, idx) => (
+                <article key={idx} className="space-y-1.5">
+                  <h4 className="text-sm font-bold text-slate-900">{pillar.title}</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed">{pillar.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-5 border-t border-slate-100 space-y-4">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900">
+              {editorialGuide.faqTitle}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {editorialGuide.faqs.map((faq, idx) => (
+                <article
+                  key={idx}
+                  className="border border-slate-200 rounded-lg p-4 space-y-1.5 bg-slate-50/40"
+                >
+                  <h4 className="text-sm font-semibold text-slate-900">{faq.q}</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed">{faq.a}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
+
+        {/* Discreet Contextual Amazon.es Readiness Equipment Reference */}
+        <GearShowcase ui={ui} />
+          </>
+        )}
       </main>
 
-      {/* Footer with Educational & Life-Safety Disclaimer */}
+      {/* Footer with One-Click Legal, Trust & Cookie Preferences Navigation */}
       <footer className="bg-white border-t border-slate-200 mt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-3">
-          <div className="text-xs font-bold text-slate-800">
-            {ui.footer.disclaimerTitle}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-4">
+          <nav
+            aria-label="Footer Navigation"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-700"
+          >
+            {TRUST_PAGE_IDS.map((pageId) => (
+              <a
+                key={pageId}
+                href={getRelativePageHref(lang, pageId)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToTrustPage(pageId);
+                }}
+                className="hover:text-emerald-700 hover:underline whitespace-nowrap"
+              >
+                {trust.nav[pageId]}
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={() => setCookiePrefsOpen(true)}
+              className="hover:text-emerald-700 hover:underline whitespace-nowrap cursor-pointer"
+            >
+              {trust.nav.cookieSettings}
+            </button>
+          </nav>
+
+          <div className="pt-3 border-t border-slate-100 space-y-1.5">
+            <div className="text-xs font-bold text-slate-800">
+              {ui.footer.disclaimerTitle}
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed max-w-4xl">
+              {ui.footer.disclaimerBody}
+            </p>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed max-w-4xl">
-            {ui.footer.disclaimerBody}
-          </p>
+
           <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <span>
-              {ui.brandName} · {CANONICAL_ORIGIN}
+              {ui.brandName} · {CANONICAL_ORIGIN} ·{' '}
+              <a
+                href="mailto:contacto@bastelar.com"
+                className="hover:text-slate-800 hover:underline"
+              >
+                contacto@bastelar.com
+              </a>
             </span>
             <span>{ui.footer.canonicalNotice}</span>
           </div>
         </div>
       </footer>
+
+      <ConsentBanner
+        lang={lang}
+        copy={trust.consent}
+        preferencesOpen={cookiePrefsOpen}
+        onOpenPreferences={() => setCookiePrefsOpen(true)}
+        onClosePreferences={() => setCookiePrefsOpen(false)}
+        onNavigatePage={(p) => navigateToTrustPage(p)}
+      />
     </div>
   );
 }
