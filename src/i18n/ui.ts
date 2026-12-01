@@ -89,6 +89,7 @@ export interface UiStrings {
   gear: {
     sectionTitle: string;
     sectionSubtitle: string;
+    priceDisclaimer: string;
     disclosure: string;
     ctaLabel: string;
     items: Array<{
@@ -96,6 +97,7 @@ export interface UiStrings {
       category: CategoryId;
       title: string;
       spec: string;
+      priceHint: string;
       reason: string;
       url: string;
     }>;
@@ -146,7 +148,6 @@ export interface UiStrings {
     dismissIncomingBtn: string;
     previewListLabel: string;
   };
-  adLabel: string;
 }
 
 const EN_UI: UiStrings = {
@@ -241,58 +242,65 @@ const EN_UI: UiStrings = {
   },
   ranks: ['Novice', 'Preventive', 'Field Operative', 'Tactical Coordinator', 'Resilience Commander'],
   gear: {
-    sectionTitle: '72-Hour Readiness Kit Reference',
-    sectionSubtitle: 'Contextual baseline equipment aligned with civil protection checklists.',
+    sectionTitle: 'Essential Bestsellers & 72h Readiness Picks',
+    sectionSubtitle: 'High-utility everyday and emergency essentials available on Amazon España.',
+    priceDisclaimer: 'Indicative price · Check live price on Amazon.es',
     disclosure: getAmazonAffiliateDisclosure('en'),
-    ctaLabel: 'Inspect on Amazon.es',
+    ctaLabel: 'View on Amazon.es',
     items: [
       {
-        id: 'gear-radio',
+        id: 'gear-powerbank',
         category: 'blackout',
-        title: 'NOAA / FM Hand-Crank & Solar Emergency Radio',
-        spec: 'Dynamo + 2000mAh USB powerbank + SOS beacon',
-        reason: 'Maintains civil defense bulletins when cellular towers lose backup power.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=radio+emergencia+manivela+solar'),
+        title: '20,000mAh USB-C Fast-Charge Power Bank',
+        spec: '22.5W PD · Dual USB-A + USB-C · Flight-safe Li-Polymer',
+        priceHint: '~24,99 €',
+        reason: 'Everyday bestseller for phones, routers, and tablets that delivers 4–6 full recharges during blackouts.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=bateria+externa+power+bank+20000mah+carga+rapida'),
+      },
+      {
+        id: 'gear-starter',
+        category: 'urban',
+        title: 'Portable 12V Car Jump Starter + Powerbank',
+        spec: '2000A Peak · LED Flashlight + Smart Clamps + USB',
+        priceHint: '~49,99 €',
+        reason: 'Top-selling roadside gadget that revives dead car batteries without a second vehicle and charges phones.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=arrancador+bateria+coche+portatil+powerbank'),
+      },
+      {
+        id: 'gear-surge',
+        category: 'blackout',
+        title: '6-Outlet Surge Protector Power Strip with USB',
+        spec: 'Overvoltage protection + master switch + 2m braided cable',
+        priceHint: '~18,99 €',
+        reason: 'Protects routers, TVs, and home office hardware from daily spikes and post-outage grid surges.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=regleta+proteccion+sobretensiones+usb'),
       },
       {
         id: 'gear-headlamp',
-        category: 'blackout',
-        title: 'IPX6 Dual-Beam LED Headlamp (Red Night Mode)',
-        spec: '350 lm + 18650/AAA dual-fuel + red low-signature beam',
-        reason: 'Keeps both hands free for circuit breakers, stairs, and first aid in total darkness.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=linterna+frontal+led+luz+roja'),
-      },
-      {
-        id: 'gear-filter',
         category: 'wilderness',
-        title: '0.1-Micron Hollow-Fiber Water Filter System',
-        spec: 'Gravity/squeeze capable · 99.9999% bacteria & protozoa removal',
-        reason: 'Produces safe drinking water from turbid sources when boiling fuel is scarce.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=filtro+agua+supervivencia+fibra+hueca'),
+        title: 'Rechargeable High-Lumen LED Headlamp / Torch',
+        spec: 'USB-C rechargeable · IPX6 waterproof + red night mode',
+        priceHint: '~15,99 €',
+        reason: 'Compact high-conversion essential for home repairs, night walks, hiking, and circuit breaker checks.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=linterna+led+recargable+usb+potente'),
       },
       {
         id: 'gear-ifak',
         category: 'urban',
-        title: 'Compact Trauma & First Aid Kit (IFAK)',
-        spec: 'CAT-style tourniquet, compression bandage, shears, nitrile gloves',
-        reason: 'Controls severe hemorrhage and lacerations during seismic debris or road collisions.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=botiquin+emergencias+ifak+torniquete'),
+        title: 'Complete Home, Travel & Car First Aid Kit (120+ pcs)',
+        spec: 'CE-certified bandages, antiseptics, shears, thermal blanket',
+        priceHint: '~19,99 €',
+        reason: 'High-demand household and vehicle kit ready for cuts, burns, road trips, and sports injuries.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=botiquin+primeros+auxilios+completo+hogar+coche'),
       },
       {
-        id: 'gear-power',
+        id: 'gear-radio',
         category: 'disaster',
-        title: 'LiFePO4 Portable Power Station (300–500Wh)',
-        spec: 'Pure sine-wave AC + USB-C PD + solar MPPT input',
-        reason: 'Powers CPAP/medical devices, comms, and freezer cycles safely indoors without CO risk.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=estacion+energia+portatil+lifepo4'),
-      },
-      {
-        id: 'gear-manual',
-        category: 'wilderness',
-        title: 'Waterproof Pocket Civil Protection & Knot Field Guide',
-        spec: 'Tear-resistant synthetic pages · zero battery dependency',
-        reason: 'Preserves triage, water dosing, and rigging diagrams when screens fail.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=manual+supervivencia+impermeable'),
+        title: 'Solar & Hand-Crank Emergency Radio + Powerbank',
+        spec: 'AM/FM + 2000mAh dynamo + reading lamp + SOS siren',
+        priceHint: '~27,99 €',
+        reason: 'Maintains civil protection FM alerts and backup phone juice when grid and cell towers go dark.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=radio+emergencia+manivela+solar+powerbank'),
       },
     ],
   },
@@ -370,7 +378,6 @@ const EN_UI: UiStrings = {
     dismissIncomingBtn: 'Create Custom Challenge Instead',
     previewListLabel: 'Seeded Trial Preview',
   },
-  adLabel: 'Sponsored Placement',
 };
 
 const ES_UI: UiStrings = {
@@ -465,58 +472,65 @@ const ES_UI: UiStrings = {
   },
   ranks: ['Novato', 'Preventivo', 'Operativo', 'Coordinador de Campo', 'Comandante de Resiliencia'],
   gear: {
-    sectionTitle: 'Equipamiento de Referencia para Kit 72h',
-    sectionSubtitle: 'Material básico alineado con guías de protección civil para apagones y evacuación.',
+    sectionTitle: 'Top Ventas y Equipamiento Esencial (Amazon.es)',
+    sectionSubtitle: 'Productos de alta utilidad y mayor demanda diaria para hogar, coche y cortes de suministro.',
+    priceDisclaimer: 'Precio orientativo · Comprueba importe actual en Amazon.es',
     disclosure: getAmazonAffiliateDisclosure('es'),
     ctaLabel: 'Ver en Amazon.es',
     items: [
       {
-        id: 'gear-radio',
+        id: 'gear-powerbank',
         category: 'blackout',
-        title: 'Radio de Emergencia Manivela + Panel Solar',
-        spec: 'Dinamo + batería USB 2000mAh + alerta FM/AM + baliza SOS',
-        reason: 'Mantiene recepción de avisos oficiales cuando caen las antenas de telefonía.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=radio+emergencia+manivela+solar'),
+        title: 'Power Bank 20.000mAh Carga Rápida USB-C',
+        spec: '22.5W PD · Doble USB-A + USB-C · Pantalla porcentaje',
+        priceHint: '~24,99 €',
+        reason: 'Superventas diario para móviles y tablets que aporta entre 4 y 6 cargas completas ante cualquier apagón.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=bateria+externa+power+bank+20000mah+carga+rapida'),
+      },
+      {
+        id: 'gear-starter',
+        category: 'urban',
+        title: 'Arrancador de Batería de Coche Portátil + Powerbank',
+        spec: '2000A pico · Pinzas inteligentes + Linterna LED + USB',
+        priceHint: '~49,99 €',
+        reason: 'Uno de los productos más vendidos para el vehículo: arranca coches sin otro coche y carga dispositivos.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=arrancador+bateria+coche+portatil+powerbank'),
+      },
+      {
+        id: 'gear-surge',
+        category: 'blackout',
+        title: 'Regleta 6 Tomas con Protección Sobretensiones y USB',
+        spec: 'Protección picos de tensión + interruptor general + cable 2m',
+        priceHint: '~18,99 €',
+        reason: 'Imprescindible en hogar y oficina para proteger router, PC y TV frente a picos al volver la luz.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=regleta+proteccion+sobretensiones+usb'),
       },
       {
         id: 'gear-headlamp',
-        category: 'blackout',
-        title: 'Linterna Frontal LED IPX6 con Luz Roja Nocturna',
-        spec: '350 lm + doble alimentación + haz rojo de bajo consumo',
-        reason: 'Deja las manos libres para manipular cuadros eléctricos, escaleras y botiquín.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=linterna+frontal+led+luz+roja'),
-      },
-      {
-        id: 'gear-filter',
         category: 'wilderness',
-        title: 'Filtro de Agua de Fibra Hueca 0,1 Micras',
-        spec: 'Filtración mecánica sin químicos · elimina 99,9999 % bacterias y protozoos',
-        reason: 'Permite potabilizar agua turbia cuando no hay combustible para hervir.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=filtro+agua+supervivencia+fibra+hueca'),
+        title: 'Linterna LED Recargable USB-C de Alta Potencia',
+        spec: 'Recarga USB-C · Resistente al agua IPX6 + modo luz roja',
+        priceHint: '~15,99 €',
+        reason: 'Compra práctica de alta rotación para bricolaje, senderismo, coche y cortes de luz nocturnos.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=linterna+led+recargable+usb+potente'),
       },
       {
         id: 'gear-ifak',
         category: 'urban',
-        title: 'Botiquín Táctico y Control de Hemorragias (IFAK)',
-        spec: 'Torniquete homologado, vendaje compresivo, tijeras y guantes de nitrilo',
-        reason: 'Respuesta inmediata ante cortes profundos por cristales, sismos o accidentes viales.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=botiquin+emergencias+ifak+torniquete'),
+        title: 'Botiquín Completo Primeros Auxilios Hogar y Coche (120+ pzs)',
+        spec: 'Estuche rígido · Vendajes, tijeras, manta térmica y antiséptico',
+        priceHint: '~19,99 €',
+        reason: 'Kit muy demandado para llevar en el maletero, viajes o casa ante cortes, golpes y quemaduras.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=botiquin+primeros+auxilios+completo+hogar+coche'),
       },
       {
-        id: 'gear-power',
+        id: 'gear-radio',
         category: 'disaster',
-        title: 'Estación de Energía Portátil LiFePO4 (300–500Wh)',
-        spec: 'Onda sinusoidal pura + USB-C PD + carga solar MPPT',
-        reason: 'Alimenta equipos médicos, comunicaciones y pequeños consumos en interior sin riesgo de CO.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=estacion+energia+portatil+lifepo4'),
-      },
-      {
-        id: 'gear-manual',
-        category: 'wilderness',
-        title: 'Manual de Bolsillo Impermeable de Supervivencia y Nudos',
-        spec: 'Páginas sintéticas resistentes al agua · cero dependencia de batería',
-        reason: 'Conserva protocolos de triaje, dosificación de agua y nudos críticos sin pantalla.',
-        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=manual+supervivencia+impermeable'),
+        title: 'Radio Solar y Manivela de Emergencia + Powerbank',
+        spec: 'AM/FM · Dinamo + batería 2000mAh + luz lectura y alarma SOS',
+        priceHint: '~27,99 €',
+        reason: 'Recibe avisos oficiales cuando cae la red móvil e incluye dinamo solar y cargador USB de respaldo.',
+        url: buildAmazonEsAffiliateUrl('https://www.amazon.es/s?k=radio+emergencia+manivela+solar+powerbank'),
       },
     ],
   },
@@ -594,7 +608,6 @@ const ES_UI: UiStrings = {
     dismissIncomingBtn: 'Configurar otro reto propio',
     previewListLabel: 'Pruebas asignadas a esta semilla',
   },
-  adLabel: 'Espacio Publicitario',
 };
 
 function makeLocalizedUi(
@@ -697,7 +710,6 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       disclaimerBody:
         'SurvivalCue est un simulateur pédagogique. En cas d’urgence réelle, appelez le 112 ou les secours locaux et suivez les consignes officielles.',
     },
-    adLabel: 'Espace Sponsorisé',
   }),
   de: makeLocalizedUi({
     heroTitle: 'Interaktiver Notfall-, Blackout-, Katastrophen- & Überlebenssimulator',
@@ -775,7 +787,6 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       disclaimerBody:
         'SurvivalCue ist ein Bildungs- und Trainingssimulator. Wählen Sie im realen Notfall sofort 112 oder den örtlichen Notruf.',
     },
-    adLabel: 'Anzeige',
   }),
   pt: makeLocalizedUi({
     heroTitle: 'Simulador Interativo de Emergências, Apagões e Sobrevivência',
@@ -847,7 +858,6 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       disclaimerBody:
         'SurvivalCue é uma ferramenta educativa. Em emergências reais, ligue para os serviços de emergência (112, 190/193 ou 911) e siga a Defesa Civil.',
     },
-    adLabel: 'Publicidade',
   }),
   ru: makeLocalizedUi({
     heroTitle: 'Интерактивный симулятор ЧС, блэкаутов, катастроф и выживания',
@@ -911,7 +921,6 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       importJson: 'Импорт JSON',
     },
     ranks: ['Новичок', 'Подготовленный', 'Оперативник', 'Координатор', 'Мастер устойчивости'],
-    adLabel: 'Реклама',
   }),
   hi: makeLocalizedUi({
     heroTitle: 'इंटरैक्टिव आपातकाल, ब्लैकआउट, आपदा और उत्तरजीविता सिम्युलेटर',
@@ -967,7 +976,6 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       importJson: 'JSON आयात',
     },
     ranks: ['नौसिखिया', 'सतर्क', 'फील्ड ऑपरेटिव', 'समन्वयक', 'कमांडर'],
-    adLabel: 'प्रायोजित स्थान',
   }),
   ar: makeLocalizedUi({
     heroTitle: 'محاكي الطوارئ وانقطاع الكهرباء والكوارث الطبيعية والبقاء التفاعلي',
@@ -1038,7 +1046,6 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       disclaimerBody:
         'SurvivalCue أداة محاكاة تعليمية. في حالات الطوارئ الحقيقية اتصل فوراً بخدمات الطوارئ المحلية واتبع تعليمات الدفاع المدني.',
     },
-    adLabel: 'إعلان',
   }),
   zh: makeLocalizedUi({
     heroTitle: '交互式应急响应、停电应对、自然灾害与野外生存模拟器',
@@ -1103,7 +1110,6 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       importJson: '导入 JSON',
     },
     ranks: ['新手', '预防员', '外勤干员', '现场协调员', '韧性指挥官'],
-    adLabel: '赞助位',
   }),
   ja: makeLocalizedUi({
     heroTitle: 'インタラクティブ防災・停電・自然災害・サバイバルシミュレーター',
@@ -1168,7 +1174,6 @@ const RAW_UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       importJson: 'JSON インポート',
     },
     ranks: ['ビギナー', '防災見習い', 'フィールド要員', '現場調整官', 'レジリエンス隊長'],
-    adLabel: 'スポンサー枠',
   }),
 };
 

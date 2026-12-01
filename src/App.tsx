@@ -8,9 +8,9 @@ import {
   Shield,
 } from 'lucide-react';
 import {AcademyView} from './components/AcademyView';
-import {GearShowcase, MediaNetAdSlot} from './components/AdAndGearSection';
 import {ChallengeArenaView} from './components/ChallengeArenaView';
 import {ClinicView} from './components/ClinicView';
+import {GearShowcase} from './components/GearShowcase';
 import {MissionRunner} from './components/MissionRunner';
 import {ProfileDashboard} from './components/ProfileDashboard';
 import {VisualDrillView} from './components/VisualDrillView';
@@ -599,14 +599,7 @@ export function App() {
           )}
         </section>
 
-        {/* Ad Slot #1 (Between Simulator & Editorial SEO — Zero Overlap, CLS-Reserved) */}
-        <MediaNetAdSlot
-          slotId="survivalcue-medianet-top"
-          label={ui.adLabel}
-          variant="leaderboard"
-        />
-
-        {/* Contextual 72-Hour Emergency Gear Reference */}
+        {/* High-Conversion Amazon.es Recommended Equipment Showcase */}
         <GearShowcase ui={ui} />
 
         {/* Editorial SEO Knowledge Pillars & FAQ */}
@@ -659,13 +652,6 @@ export function App() {
             </div>
           </div>
         </section>
-
-        {/* Ad Slot #2 (Page Bottom — CLS-Reserved) */}
-        <MediaNetAdSlot
-          slotId="survivalcue-medianet-bottom"
-          label={ui.adLabel}
-          variant="rectangle"
-        />
       </main>
 
       {/* Footer with Educational & Life-Safety Disclaimer */}
